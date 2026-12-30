@@ -95,10 +95,6 @@ export class Reservation {
       this.form.markAllAsTouched();
       return;
     }
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
 
     const request = this.form.getRawValue();
 
