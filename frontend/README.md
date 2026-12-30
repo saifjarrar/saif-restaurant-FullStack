@@ -1,6 +1,6 @@
 # Saif Restaurant web app
 
-[Explore the interactive demo](https://saif-restaurant-frontend.onrender.com/?demo=1) · [Full project and API setup](https://github.com/saifjarrar/saif-restaurant-FullStack)
+[Explore the interactive demo](https://saifjarrar.github.io/saif-restaurant-FullStack/) · [Full project and API setup](https://github.com/saifjarrar/saif-restaurant-FullStack)
 
 Switch between Kitchen and Guest to manage orders, browse the menu and try a reservation in English or Arabic. Demo changes stay in memory and disappear on refresh. Use fictional details.
 
