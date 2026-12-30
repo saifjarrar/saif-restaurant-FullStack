@@ -1,3 +1,4 @@
+using SaifRestaurantApi.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.OpenApi;
@@ -14,6 +15,11 @@ using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<RestaurantRepository>();
+builder.Services.AddScoped<OrderService>();
+builder.Services.AddScoped<ReservationService>();
+builder.Services.AddScoped<DashboardService>();
 
 var postgresConnection = builder.Configuration.GetConnectionString("Postgres");
 if (string.IsNullOrWhiteSpace(postgresConnection))
