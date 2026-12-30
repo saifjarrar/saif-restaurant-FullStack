@@ -2,7 +2,7 @@
 
 A bilingual restaurant web application for browsing the menu, booking tables, and managing kitchen orders. The project combines an Angular frontend and an ASP.NET Core API in a single repository.
 
-[Live demo](https://saif-restaurant-frontend.onrender.com/?demo=1) · [Customer experience](#customer-experience) · [Run locally](#run-locally) · [API reference](#api-reference)
+[Live demo](https://saifjarrar.github.io/saif-restaurant-FullStack/) · [Customer experience](#customer-experience) · [Run locally](#run-locally) · [API reference](#api-reference)
 
 > Try creating a kitchen order, switch to Guest to browse the menu, then book a table with fictional details. The bilingual demo uses temporary sample data, requires no login and sends nothing to the API. Refresh to reset.
 
