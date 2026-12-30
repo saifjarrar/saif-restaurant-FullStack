@@ -1,10 +1,12 @@
+using SaifRestaurantApi.DTOs;
+
 ﻿namespace SaifRestaurantApi.Models
 {
     public class Dashboard
     {
         public List<RestaurantInfo> Restaurantinfo { get; set; } = new();
-        public List<OrderTicket> Ordertickets { get; set; } = new();
-        public List<Reservation> Tonightreservations { get; set; } = new();
+        public List<TicketResponse> Ordertickets { get; set; } = new();
+        public List<ReservationResponse> Tonightreservations { get; set; } = new();
         public List<MostOrdered> Mostordered { get; set; } = new();
     }
     public class RestaurantInfo
