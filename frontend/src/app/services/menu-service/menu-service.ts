@@ -1,4 +1,4 @@
-import { Injectable, Service } from '@angular/core';
+import { Injectable } from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
@@ -123,7 +123,7 @@ export class Menuservice {
           imageUrl: 'images/grilled-sea-bass.jpg',
         },
         {
-          name: 'Sish Tawook',
+          name: 'Shish Tawook',
           description:
             'Tender pieces of marinated chicken skewered and grilled to perfection, served with garlic sauce and a side of rice.',
           price: 9.99,
