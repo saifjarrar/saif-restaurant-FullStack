@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FoodParticles } from './food-particles';
+import { FoodParticlesComponent } from './food-particles';
 
-describe('FoodParticles', () => {
-  let component: FoodParticles;
-  let fixture: ComponentFixture<FoodParticles>;
+describe('FoodParticlesComponent', () => {
+  let component: FoodParticlesComponent;
+  let fixture: ComponentFixture<FoodParticlesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FoodParticles],
+      imports: [FoodParticlesComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(FoodParticles);
+    fixture = TestBed.createComponent(FoodParticlesComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
