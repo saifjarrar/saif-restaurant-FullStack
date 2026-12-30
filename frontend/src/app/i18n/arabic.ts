@@ -31,6 +31,8 @@ const phrases = {
   About: 'عن المطعم',
   'Popular dishes': 'أطباق مشهورة',
   'Visit us': 'زورونا',
+  'Explore demo': 'جرّب الموقع',
+  'Demo sales': 'مبيعات تجريبية',
   'Get started': 'ابدأ الآن',
   'Open every day, 12:00 PM to 11:00 PM': 'مفتوح يوميًا من ١٢ ظهرًا إلى ١١ مساءً',
   'Good food, served with care.': 'أكل طيب يُقدّم بعناية.',
