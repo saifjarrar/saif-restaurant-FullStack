@@ -12,7 +12,7 @@ import { DemoSession } from './demo-session';
 @Injectable()
 class PreviewLocation extends HashLocationStrategy {
   override prepareExternalUrl(path: string) {
-    return '/?demo=1' + super.prepareExternalUrl(path);
+    return location.pathname + location.search + super.prepareExternalUrl(path);
   }
 }
 
