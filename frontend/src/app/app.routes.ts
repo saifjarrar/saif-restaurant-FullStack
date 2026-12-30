@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './guards/auth-guards-guard';
+import { adminGuard, authGuard } from './guards/auth-guards-guard';
 
 export const routes: Routes = [
   {
@@ -26,6 +26,7 @@ export const routes: Routes = [
     children: [
       {
         path: 'dashboard',
+        canActivate: [adminGuard],
         loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
       },
       {
@@ -46,6 +47,7 @@ export const routes: Routes = [
       },
       {
         path: 'orders',
+        canActivate: [adminGuard],
         loadChildren: () => import('./features/orders/orders.routes').then((m) => m.ordersRoutes),
       },
     ],
