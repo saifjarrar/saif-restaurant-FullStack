@@ -2,7 +2,9 @@
 
 A bilingual restaurant web application for browsing the menu, booking tables, and managing kitchen orders. The project combines an Angular frontend and an ASP.NET Core API in a single repository.
 
-[Live demo](https://saif-restaurant-frontend.onrender.com) · [Customer experience](#customer-experience) · [Run locally](#run-locally) · [API reference](#api-reference)
+[Live demo](https://saif-restaurant-frontend.onrender.com/?demo=1) · [Customer experience](#customer-experience) · [Run locally](#run-locally) · [API reference](#api-reference)
+
+> Try creating a kitchen order, switch to Guest to browse the menu, then book a table with fictional details. The bilingual demo uses temporary sample data, requires no login and sends nothing to the API. Refresh to reset.
 
 ![Saif Restaurant hero photograph](frontend/public/images/hero.jpg)
 
@@ -58,19 +60,24 @@ saif-restaurant/
     ├── saifRestaurantApi.slnx
     └── saifRestaurantApi/
         ├── Controllers/        # Account, dashboard, orders, reservations, contact
+        ├── Services/           # Kitchen workflow, pricing, reservations and sales
         ├── Data/               # EF Core contexts and PostgreSQL tooling setup
         ├── Dto/                # API request and response models
         ├── Migrations/         # SQL Server migrations and a Postgres subfolder
         └── Models/             # Persisted entities
 ```
 
+## Automated checks
+
+GitHub Actions builds and tests both projects. From `frontend`, run `npm ci`, `npm test -- --watch=false` and `npm run build`. From `backend`, run `dotnet test saifRestaurantApi.slnx -c Release`. The API tests use SQLite in isolation.
+
 ## Run locally
 
 You’ll need Git, the **.NET 10 SDK**, **Node.js 24.21.0** (the version used for deployment), npm, and a database. The example below uses SQL Server LocalDB on Windows. Use a database you control for local development.
 
 ```powershell
-git clone https://github.com/saifjarrar/saif-restaurant.git
-cd saif-restaurant
+git clone https://github.com/saifjarrar/saif-restaurant-FullStack.git
+cd saif-restaurant-FullStack
 ```
 
 ### 1. Start the API
@@ -127,7 +134,7 @@ Paths below are relative to the API origin. Protected requests use the `Authoriz
 
 ## Deployment
 
-The live demo uses a Render static frontend, a separate Dockerized API, and Neon PostgreSQL. The following settings apply when deploying from **this monorepo**.
+The regular application uses a Render static frontend, a separate Dockerized API, and Neon PostgreSQL. The following settings apply when deploying from **this monorepo**.
 
 | Render service | Root directory | Build and routing |
 | --- | --- | --- |
