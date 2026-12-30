@@ -46,6 +46,7 @@ export interface CreateReservationRequest {
   name: string;
   phone: string;
   date: string;
+  time: string;
   guests: number;
   seating: string;
 }
