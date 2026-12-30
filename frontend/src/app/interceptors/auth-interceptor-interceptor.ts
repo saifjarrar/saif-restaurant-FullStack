@@ -1,5 +1,4 @@
-// المسار المقترح: src/app/interceptors/auth.interceptor.ts
-// الـ interceptor بيمسك كل طلب خارج لـ Angular قبل ما يطلع، وبيضيف عليه التوكن
+import { API_URL } from '../config/api-url';
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
@@ -7,10 +6,14 @@ import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../services/auth-service/auth-service';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const api = new URL(API_URL, document.baseURI);
+  const target = new URL(req.url, document.baseURI);
+  if (api.origin !== target.origin || !target.pathname.startsWith(api.pathname + '/')) {
+    return next(req);
+  }
   const auth = inject(AuthService);
   const router = inject(Router);
 
-  // لو في توكن، أضفه كـ header: Authorization: Bearer <token>
   const request = auth.token
     ? req.clone({ setHeaders: { Authorization: `Bearer ${auth.token}` } })
     : req;
