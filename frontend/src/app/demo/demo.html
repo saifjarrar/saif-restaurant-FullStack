@@ -1,0 +1,15 @@
+@let ar = locale.language() === 'ar';
+<nav class="preview" aria-label="Demo">
+  <strong>{{ ar ? 'تجربة فقط · استخدم بيانات وهمية' : 'Demo · Use fictional details' }}</strong>
+  <div>
+    <button type="button" [attr.aria-pressed]="session.isAdmin()" (click)="switchView(true)">
+      {{ ar ? 'المطبخ' : 'Kitchen' }}
+    </button>
+    <button type="button" [attr.aria-pressed]="!session.isAdmin()" (click)="switchView(false)">
+      {{ ar ? 'الزبون' : 'Guest' }}
+    </button>
+    <button type="button" (click)="locale.toggle()">{{ ar ? 'English' : 'العربية' }}</button>
+    <a href="/">{{ ar ? 'خروج' : 'Exit demo' }}</a>
+  </div>
+</nav>
+<router-outlet />
